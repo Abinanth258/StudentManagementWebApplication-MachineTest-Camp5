@@ -1,0 +1,96 @@
+﻿@model IEnumerable<StudentManaementWebApplication.Models.Student>
+
+@{
+    ViewData["Title"] = "All Students";
+}
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .table-wrapper {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .table-card {
+        width: 95%;
+        max-width: 1100px;
+        padding: 25px;
+        border: 1px solid #d6d6d6; /* ash border */
+        border-radius: 6px;
+    }
+
+    .table-title {
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+
+    th, td {
+        border: 1px solid #d6d6d6; /* ash border */
+        padding: 8px;
+        text-align: center;
+    }
+
+    th {
+        font-weight: 600;
+        background-color: #f5f5f5; /* light ash */
+    }
+
+    tr:nth-child(even) {
+        background-color: #fafafa;
+    }
+</style>
+
+<div class="table-wrapper">
+    <div class="table-card">
+
+        <h4 class="table-title">Student Records</h4>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Name</th>
+                    <th>Maths</th>
+                    <th>Physics</th>
+                    <th>Chemistry</th>
+                    <th>English</th>
+                    <th>Programming</th>
+                    <th>Status</th>
+                    <th>Username</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model)
+                {
+                    <tr>
+                        <td>@s.RollnNumber</td>
+                        <td>@s.name</td>
+                        <td>@s.maths</td>
+                        <td>@s.physics</td>
+                        <td>@s.chemistry</td>
+                        <td>@s.english</td>
+                        <td>@s.programming</td>
+                        <td>
+                            @(s.is_active ? "Active" : "Inactive")
+                        </td>
+                        <td>@s.username</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>
